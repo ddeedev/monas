@@ -1,0 +1,17 @@
+[package]
+name = "context"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+uuid.workspace = true
+http.workspace = true
+serde_with.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+chrono.workspace = true
+
+[lib]
+path = "src/context.rs"
