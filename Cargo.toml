@@ -16,6 +16,7 @@ members = [
 [workspace.package]
 publish = false
 edition = "2024"
+license-file = "LICENSE"
 
 [workspace.dependencies]
 assets = { path = "crates/assets" }

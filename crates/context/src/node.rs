@@ -45,14 +45,16 @@ pub struct Node {
     pub id: NodeId,
     pub name: String,
     pub data: NodeData,
+    pub parent: Option<String>,
 }
 
 impl Node {
-    pub fn new(name: String, data: NodeData) -> Self {
+    pub fn new(name: String, data: NodeData, parent: Option<String>) -> Self {
         Self {
             id: NodeId::default(),
             name,
             data,
+            parent,
         }
     }
 
@@ -71,7 +73,13 @@ impl Node {
         u8::try_from(self.children().len() + 1).unwrap_or(u8::MAX)
     }
 
-    pub fn tab_node(name: &str, position: u8, open: bool, url: &str) -> Self {
+    pub fn tab_node(
+        name: &str,
+        position: u8,
+        open: bool,
+        url: &str,
+        parent: Option<String>,
+    ) -> Self {
         let params = BrowserParams {
             url: url.to_string(),
             favicon: BrowserData::favicon_for(url),
@@ -79,13 +87,20 @@ impl Node {
         Node::new(
             name.to_string(),
             NodeData::new_tab_node(TabData::new::<BrowserData>(params), open),
+            parent,
         )
     }
 
-    pub fn folder_node(name: &str, expand: bool, children: &[&Node]) -> Self {
+    pub fn folder_node(
+        name: &str,
+        expand: bool,
+        parent: Option<String>,
+        children: &[&Node],
+    ) -> Self {
         Node::new(
             name.to_string(),
             NodeData::new_folder_node(Self::ids(children), expand),
+            parent,
         )
     }
 }
