@@ -1,0 +1,32 @@
+id = "c04e81e1-595a-4b97-aeb8-246f6ea0d2e5"
+name = "lab"
+number = 3
+profile = "profile3"
+folder = ["7d9a8832-8a15-42e5-8cf0-47f340d9ba05"]
+essential = ["87d49892-81da-47d5-b218-c34b573ffb65"]
+pinned = []
+
+[[nodes]]
+id = "7d9a8832-8a15-42e5-8cf0-47f340d9ba05"
+name = "tools"
+children = ["8499e7c9-70f2-4548-bfd7-bf6f338c1e71"]
+expand = false
+
+[[nodes]]
+id = "8499e7c9-70f2-4548-bfd7-bf6f338c1e71"
+name = "httpbin"
+type = "Browser"
+url = "https://httpbin.org"
+favicon = "https://www.google.com/s2/favicons?domain=httpbin.org&sz=64"
+created_at = 1798101293035
+open = false
+parent = "7d9a8832-8a15-42e5-8cf0-47f340d9ba05"
+
+[[nodes]]
+id = "87d49892-81da-47d5-b218-c34b573ffb65"
+name = "Example"
+type = "Browser"
+url = "https://example.com"
+favicon = "https://www.google.com/s2/favicons?domain=example.com&sz=64"
+created_at = 1798101293035
+open = false

@@ -1,0 +1,154 @@
+id = "4388dd6f-6d4c-4fb0-a91d-68c5dbbcab01"
+name = "personal"
+number = 1
+profile = "profile1"
+folder = [
+    "dd2d4c1c-9b5e-48b7-ad48-d3fe5b32291f",
+    "1e61b522-a560-459b-a007-e44a85f9bb77",
+    "4b3e0ca2-31d3-4e44-94c2-3391a4c2634d",
+]
+essential = [
+    "1b6755ec-e06f-459f-87a3-de62f7caf413",
+    "5b11b8cf-14f1-4b4d-9a8f-b75ab5e73671",
+    "cdf5ee56-3a00-47a1-a3bb-d7c627a39715",
+]
+pinned = []
+
+[[nodes]]
+id = "1094306c-a801-410c-b222-abd840f39ea1"
+name = "rust"
+children = [
+    "d14a2b22-51ee-4ad1-923a-b24ca6c16d50",
+    "ffa86a9c-61b4-4a6e-9772-7ccc123cf5b8",
+]
+expand = true
+parent = "4b3e0ca2-31d3-4e44-94c2-3391a4c2634d"
+
+[[nodes]]
+id = "15656e3e-b8fa-48e4-aa3b-bb7c69efb6f4"
+name = "Issues"
+type = "Browser"
+url = "https://github.com/rust-lang/rust/issues"
+favicon = "https://www.google.com/s2/favicons?domain=github.com&sz=64"
+created_at = 1798101293035
+open = false
+parent = "ffa86a9c-61b4-4a6e-9772-7ccc123cf5b8"
+
+[[nodes]]
+id = "1b6755ec-e06f-459f-87a3-de62f7caf413"
+name = "Google"
+type = "Browser"
+url = "https://google.com"
+favicon = "https://www.google.com/s2/favicons?domain=google.com&sz=64"
+created_at = 1798101293035
+open = false
+
+[[nodes]]
+id = "1e61b522-a560-459b-a007-e44a85f9bb77"
+name = "reading"
+children = ["b6ac796c-dfe8-425a-b00a-8b6c9931e637"]
+expand = false
+
+[[nodes]]
+id = "4b3e0ca2-31d3-4e44-94c2-3391a4c2634d"
+name = "projects"
+children = ["1094306c-a801-410c-b222-abd840f39ea1"]
+expand = true
+
+[[nodes]]
+id = "53d914aa-6e6c-4feb-9746-e0d6d7dacdcc"
+name = "crates.io"
+type = "Browser"
+url = "https://crates.io"
+favicon = "https://www.google.com/s2/favicons?domain=crates.io&sz=64"
+created_at = 1798101293035
+open = false
+parent = "dd2d4c1c-9b5e-48b7-ad48-d3fe5b32291f"
+
+[[nodes]]
+id = "5b11b8cf-14f1-4b4d-9a8f-b75ab5e73671"
+name = "YouTube"
+type = "Browser"
+url = "https://youtube.com"
+favicon = "https://www.google.com/s2/favicons?domain=youtube.com&sz=64"
+created_at = 1798101293035
+open = false
+
+[[nodes]]
+id = "7cd2869a-42cb-4e61-9dcc-d5c0c26f8719"
+name = "Rust docs"
+type = "Browser"
+url = "https://doc.rust-lang.org"
+favicon = "https://www.google.com/s2/favicons?domain=doc.rust-lang.org&sz=64"
+created_at = 1798101293035
+open = true
+parent = "dd2d4c1c-9b5e-48b7-ad48-d3fe5b32291f"
+
+[[nodes]]
+id = "aeb83624-0350-4861-b5bc-4ed5a24ae198"
+name = "docs.rs"
+type = "Browser"
+url = "https://docs.rs"
+favicon = "https://www.google.com/s2/favicons?domain=docs.rs&sz=64"
+created_at = 1798101293035
+open = false
+parent = "dd2d4c1c-9b5e-48b7-ad48-d3fe5b32291f"
+
+[[nodes]]
+id = "b6ac796c-dfe8-425a-b00a-8b6c9931e637"
+name = "Wikipedia"
+type = "Browser"
+url = "https://wikipedia.org"
+favicon = "https://www.google.com/s2/favicons?domain=wikipedia.org&sz=64"
+created_at = 1798101293035
+open = false
+parent = "1e61b522-a560-459b-a007-e44a85f9bb77"
+
+[[nodes]]
+id = "cdf5ee56-3a00-47a1-a3bb-d7c627a39715"
+name = "Hacker News"
+type = "Browser"
+url = "https://news.ycombinator.com"
+favicon = "https://www.google.com/s2/favicons?domain=news.ycombinator.com&sz=64"
+created_at = 1798101293035
+open = true
+
+[[nodes]]
+id = "d14a2b22-51ee-4ad1-923a-b24ca6c16d50"
+name = "Blog"
+type = "Browser"
+url = "https://blog.rust-lang.org"
+favicon = "https://www.google.com/s2/favicons?domain=blog.rust-lang.org&sz=64"
+created_at = 1798101293035
+open = false
+parent = "1094306c-a801-410c-b222-abd840f39ea1"
+
+[[nodes]]
+id = "dd2d4c1c-9b5e-48b7-ad48-d3fe5b32291f"
+name = "dev"
+children = [
+    "7cd2869a-42cb-4e61-9dcc-d5c0c26f8719",
+    "53d914aa-6e6c-4feb-9746-e0d6d7dacdcc",
+    "aeb83624-0350-4861-b5bc-4ed5a24ae198",
+]
+expand = true
+
+[[nodes]]
+id = "ebfdbbe6-0835-418d-acb2-20f6ede35383"
+name = "Pull requests"
+type = "Browser"
+url = "https://github.com/rust-lang/rust/pulls"
+favicon = "https://www.google.com/s2/favicons?domain=github.com&sz=64"
+created_at = 1798101293035
+open = false
+parent = "ffa86a9c-61b4-4a6e-9772-7ccc123cf5b8"
+
+[[nodes]]
+id = "ffa86a9c-61b4-4a6e-9772-7ccc123cf5b8"
+name = "github"
+children = [
+    "15656e3e-b8fa-48e4-aa3b-bb7c69efb6f4",
+    "ebfdbbe6-0835-418d-acb2-20f6ede35383",
+]
+expand = true
+parent = "1094306c-a801-410c-b222-abd840f39ea1"

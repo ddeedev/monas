@@ -1,0 +1,33 @@
+<svg height="800px" width="800px" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490.397 490.397" xml:space="preserve">
+  <defs>
+    <radialGradient id="planet-yellow" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="65%" stop-color="#fcc419"/>
+      <stop offset="100%" stop-color="#f08c00"/>
+    </radialGradient>
+    <linearGradient id="ring-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4dffb8"/>
+      <stop offset="50%" stop-color="#00fa9a"/>
+      <stop offset="100%" stop-color="#00b878"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(245.1985, 245.1985) rotate(32)">
+    <path d="M -215,0 A 215,60 0 0,1 215,0 L 186,0 A 186,46 0 0,0 -186,0 Z" fill="url(#ring-green)"/>
+    <path d="M -166,0 A 166,37 0 0,1 166,0 L 144,0 A 144,27 0 0,0 -144,0 Z" fill="url(#ring-green)"/>
+  </g>
+  <g transform="translate(245.1985, 245.1985) rotate(-32)">
+    <path d="M -215,0 A 215,60 0 0,1 215,0 L 186,0 A 186,46 0 0,0 -186,0 Z" fill="url(#ring-green)"/>
+    <path d="M -166,0 A 166,37 0 0,1 166,0 L 144,0 A 144,27 0 0,0 -144,0 Z" fill="url(#ring-green)"/>
+  </g>
+  <circle cx="245.1985" cy="245.1985" r="102" fill="url(#planet-yellow)"/>
+  <g transform="translate(245.1985, 245.1985) rotate(32)">
+    <path d="M -215,0 A 215,60 0 0,0 215,0 L 186,0 A 186,46 0 0,1 -186,0 Z" fill="url(#ring-green)"/>
+    <path d="M -166,0 A 166,37 0 0,0 166,0 L 144,0 A 144,27 0 0,1 -144,0 Z" fill="url(#ring-green)"/>
+  </g>
+  <g transform="translate(245.1985, 245.1985) rotate(-32)">
+    <path d="M -215,0 A 215,60 0 0,0 215,0 L 186,0 A 186,46 0 0,1 -186,0 Z" fill="none"/>
+    <path d="M -166,0 A 166,37 0 0,0 166,0 L 144,0 A 144,27 0 0,1 -144,0 Z" fill="none"/>
+    <path d="M -215,0 A 215,60 0 0,0 215,0 L 186,0 A 186,46 0 0,1 -186,0 Z" fill="url(#ring-green)"/>
+    <path d="M -166,0 A 166,37 0 0,0 166,0 L 144,0 A 144,27 0 0,1 -144,0 Z" fill="url(#ring-green)"/>
+  </g>
+</svg>

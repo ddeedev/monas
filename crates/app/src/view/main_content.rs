@@ -1,7 +1,9 @@
 use super::mock;
 use crate::view::space_content::SpaceContent;
 use action::{OpenSearchPopup, ResetSidebar, SwitchSpace, ToggleSidebar};
+use context::node::NodeData;
 use context::space::{SidebarContext, SpaceContext};
+use context::{BrowserData, TabData};
 use gpui::{
     App, Context, Entity, FocusHandle, Focusable, Global, SharedString, Window, div, prelude::*, px,
 };
@@ -64,6 +66,24 @@ impl MainContent {
         let number = space_ctx.number;
 
         let sidebar_ctx = std::mem::replace(&mut space_ctx.sidebar, SidebarContext::new());
+
+        // AI-USAGE: opencode (GLM-5.3), 2026-12-21 — seed the popup with this
+        // space's tabs as mock data (was empty)
+        // TODO:: actaully need to use from pin + favoring + history
+        let mut popup_items: Vec<BrowserData> = sidebar_ctx
+            .nodes
+            .values()
+            .filter_map(|node| match &node.data {
+                NodeData::Tab {
+                    data: TabData::Browser(data),
+                    ..
+                } => Some(data.clone()),
+                _ => None,
+            })
+            .collect();
+        popup_items.sort_by(|a, b| a.url.cmp(&b.url));
+        popup_items.truncate(6);
+
         let sidebar_entity = cx.new(|_| sidebar_ctx);
         cx.observe(&sidebar_entity, |_, _, cx| cx.notify()).detach();
 
@@ -84,7 +104,7 @@ impl MainContent {
         cx.observe(&space, |_, _, cx| cx.notify()).detach();
 
         let popup_text = cx.new(|cx| TextInput::new("", cx));
-        let popup = cx.new(|cx| Popup::new(popup_text, vec![], false, cx));
+        let popup = cx.new(|cx| Popup::new(popup_text, popup_items, false, cx));
 
         cx.subscribe(&popup, |_, popup, event: &PopupEvent, cx| {
             match event {

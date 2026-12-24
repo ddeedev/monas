@@ -63,6 +63,60 @@ impl Theme {
         }
     }
 
+    // https://draculatheme.com
+    pub fn dracula() -> Self {
+        Self {
+            font_family: "IBM Plex Sans".into(),
+            font_size: px(14.),
+            space_name_font: "Pacifico".into(),
+            folder_font: "IBM Plex Sans".into(),
+            folder_font_size: px(14.),
+            theme_color: ThemeColor {
+                // base
+                background: rgb(0x282A36),
+                border: rgb(0x191A21),
+                text: rgb(0xF8F8F2),
+                text_muted: rgb(0x6272A4),
+
+                tile_bg: rgb(0x44475A),
+                tile_bg_hover: rgb(0x343746),
+                tile_bg_active: rgb(0x56597A),
+
+                // buttons
+                button_bg: rgb(0x44475A),
+                button_hover: rgb(0x56597A),
+                icon_fill: rgb(0xBD93F9),
+                icon_stroke: rgb(0x6272A4),
+
+                // essentials
+                essential_bg: rgb(0x44475A),
+                essential_hover: rgb(0x56597A),
+                essential_active: rgb(0xBD93F9),
+
+                // folder & pinned tab
+                folder_bg: rgb(0xBD93F9),
+                folder_outline: rgb(0x6272A4),
+                folder_hover: rgb(0xA675F0),
+                folder_text: rgb(0x282A36),
+
+                // tab
+                tab_bg: rgb(0x282A36),
+                tab_hover: rgb(0x44475A),
+                tab_text: rgb(0xF8F8F2),
+
+                // search bar
+                searchbar_bg: rgb(0x21222C),
+                searchbar_button: rgb(0xBD93F9),
+                searchbar_text: rgb(0xF8F8F2),
+                searchbar_active: rgba(0xBD93F940),
+                searchbar_hover: rgb(0x343746),
+                searchbar_selection: rgba(0xBD93F940),
+
+                sidebar_outline: rgb(0xF8F8F2),
+            },
+        }
+    }
+
     pub fn pink() -> Self {
         Self {
             font_family: "SYSTEM_UI_FONT".into(),

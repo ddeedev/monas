@@ -24,10 +24,18 @@ impl Default for NodeId {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
 pub enum NodeData {
-    Folder { children: Vec<NodeId>, expand: bool },
-    Tab { data: TabData, open: bool },
+    Folder {
+        children: Vec<NodeId>,
+        expand: bool,
+    },
+    Tab {
+        #[serde(flatten)]
+        data: TabData,
+        open: bool,
+    },
 }
 
 impl NodeData {
@@ -44,6 +52,7 @@ impl NodeData {
 pub struct Node {
     pub id: NodeId,
     pub name: String,
+    #[serde(flatten)]
     pub data: NodeData,
     pub parent: Option<String>,
 }

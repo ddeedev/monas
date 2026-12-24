@@ -2,7 +2,7 @@ use crate::{TabData, tabs::Tab};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub struct BrowserData {
     pub url: String,
     pub favicon: String,

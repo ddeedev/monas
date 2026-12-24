@@ -17,3 +17,4 @@ ui.workspace = true
 component.workspace = true
 serde.workspace = true
 reqwest_client.workspace = true
+toml.workspace = true

@@ -1,10 +1,13 @@
 pub mod main_content;
 pub mod space_content;
 
-/// AI-USAGE: using Kimi 3.5 to generate this mocking module
+/// AI-USAGE: mocking module generated with Kimi 3.5; file-based loading
+/// (from embedded assets/mock/space/*.toml) added with opencode (GLM-5.3)
+/// on 2026-12-21, per the AI_POLICY.md mocking allowance.
 mod mock {
+    use assets::Assets;
     use context::node::Node;
-    use context::space::{ProfileContext, ProfileId, SidebarContext, SpaceContext};
+    use context::space::{SidebarContext, SpaceContext};
 
     /// nodes are built children-first, so a child is created with `parent: None`
     /// and its `parent` is backfilled once the owning folder (and its id) exists
@@ -104,26 +107,104 @@ mod mock {
 
     // ---------- spaces / profiles ----------
 
-    pub fn profile(pseudonym: &str) -> ProfileContext {
-        ProfileContext {
-            id: ProfileId::new(),
-            pseudonym: pseudonym.to_string(),
-            email: None,
-            essential: vec![],
-        }
-    }
-
     fn space(name: &str, position: usize, profile: &str, sidebar: SidebarContext) -> SpaceContext {
         let mut space = SpaceContext::new(name.to_string(), position, profile.to_string());
         space.sidebar = sidebar;
         space
     }
 
-    pub fn spaces() -> Vec<SpaceContext> {
+    /// Load mock spaces from the TOML files embedded at compile time
+    /// (assets/mock/space/*.toml). Files that fail to parse are skipped with
+    /// a warning so one broken mock never takes the app down.
+    fn spaces_from_assets() -> Vec<SpaceContext> {
+        let mut spaces: Vec<SpaceContext> = Assets::iter()
+            .filter(|path| path.starts_with("mock/space/") && path.ends_with(".toml"))
+            .filter_map(|path| {
+                let file = Assets::get(path.as_ref())?;
+                let content = String::from_utf8_lossy(&file.data);
+                match toml::from_str(&content) {
+                    Ok(space) => Some(space),
+                    Err(error) => {
+                        eprintln!("mock: skipping {path}: {error}");
+                        None
+                    }
+                }
+            })
+            .collect();
+        spaces.sort_by_key(|space| space.number);
+        spaces
+    }
+
+    /// Source of truth for mock space content; the embedded TOML files are
+    /// regenerated from this (tests::regenerate_mock_space_files).
+    pub fn hardcoded_spaces() -> Vec<SpaceContext> {
         vec![
             space("personal", 1, "profile1", personal_sidebar()),
             space("work", 2, "profile2", work_sidebar()),
             space("lab", 3, "profile3", lab_sidebar()),
         ]
+    }
+
+    pub fn spaces() -> Vec<SpaceContext> {
+        let loaded = spaces_from_assets();
+        if loaded.is_empty() {
+            eprintln!("mock: no embedded mock space files, using hardcoded fallback");
+            return hardcoded_spaces();
+        }
+        loaded
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::mock;
+    use context::space::SpaceContext;
+    use std::path::Path;
+
+    /// AI-USAGE: opencode (GLM-5.3), 2026-12-21 — regenerates
+    /// assets/mock/space/*.toml from the hardcoded mock spaces (source of
+    /// truth, independent of what is currently embedded/parseable).
+    /// Run explicitly: `cargo test -p monas regenerate -- --ignored`
+    #[test]
+    #[ignore]
+    fn regenerate_mock_space_files() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/mock/space");
+        std::fs::create_dir_all(&dir).expect("create mock space dir");
+        for space in mock::hardcoded_spaces() {
+            let path = dir.join(format!("{}.toml", space.name));
+            let content = toml::to_string_pretty(&space).expect("serialize mock space");
+            std::fs::write(&path, content).expect("write mock space file");
+        }
+    }
+
+    /// Guards the embedded mock files against schema drift:
+    /// every file must deserialize into the current SpaceContext.
+    #[test]
+    fn embedded_mock_spaces_parse() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/mock/space");
+        let mut count = 0;
+        for entry in std::fs::read_dir(&dir).expect("read mock space dir") {
+            let path = entry.expect("dir entry").path();
+            if path.extension().is_some_and(|ext| ext == "toml") {
+                let content = std::fs::read_to_string(&path).unwrap();
+                let space: SpaceContext =
+                    toml::from_str(&content).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+                assert!(!space.name.is_empty());
+                count += 1;
+            }
+        }
+        assert!(
+            count >= 3,
+            "expected at least 3 mock space files, got {count}"
+        );
+    }
+
+    /// spaces() must serve spaces ordered by their `number` (cmd+1/2/3 order).
+    #[test]
+    fn mock_spaces_are_ordered_by_number() {
+        let numbers: Vec<usize> = mock::spaces().iter().map(|s| s.number).collect();
+        let mut sorted = numbers.clone();
+        sorted.sort_unstable();
+        assert_eq!(numbers, sorted);
     }
 }

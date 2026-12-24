@@ -30,7 +30,7 @@ pub const FONT_SUPPORT: [FontAsset; 4] = [
 #[derive(RustEmbed)]
 #[folder = "../../assets"]
 #[include = "icons/**/*.svg"]
-#[include = "mock/**/*.md"]
+#[include = "mock/**/*.toml"]
 pub struct Assets;
 
 impl AssetSource for Assets {

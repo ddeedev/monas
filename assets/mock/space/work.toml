@@ -1,0 +1,57 @@
+id = "dd23e17a-447a-4f90-837f-91cdbec1486b"
+name = "work"
+number = 2
+profile = "profile2"
+folder = ["367368fe-7af2-4944-bfc7-08cb468f32e3"]
+essential = [
+    "a83dfe9b-3e72-4e4f-94b9-35a6e0269a2e",
+    "42820be7-66f1-4e46-94d5-5b7dd78f2065",
+]
+pinned = []
+
+[[nodes]]
+id = "367368fe-7af2-4944-bfc7-08cb468f32e3"
+name = "github"
+children = [
+    "ce0266a0-26a0-470c-8e82-65df09ebd712",
+    "c0ea642f-d059-40e7-955c-7925c0d75a17",
+]
+expand = true
+
+[[nodes]]
+id = "42820be7-66f1-4e46-94d5-5b7dd78f2065"
+name = "Calendar"
+type = "Browser"
+url = "https://calendar.google.com"
+favicon = "https://www.google.com/s2/favicons?domain=calendar.google.com&sz=64"
+created_at = 1798101293035
+open = false
+
+[[nodes]]
+id = "a83dfe9b-3e72-4e4f-94b9-35a6e0269a2e"
+name = "Mail"
+type = "Browser"
+url = "https://mail.google.com"
+favicon = "https://www.google.com/s2/favicons?domain=mail.google.com&sz=64"
+created_at = 1798101293035
+open = false
+
+[[nodes]]
+id = "c0ea642f-d059-40e7-955c-7925c0d75a17"
+name = "Commits"
+type = "Browser"
+url = "https://github.com/ddeedev/monas/commits"
+favicon = "https://www.google.com/s2/favicons?domain=github.com&sz=64"
+created_at = 1798101293035
+open = false
+parent = "367368fe-7af2-4944-bfc7-08cb468f32e3"
+
+[[nodes]]
+id = "ce0266a0-26a0-470c-8e82-65df09ebd712"
+name = "Repo"
+type = "Browser"
+url = "https://github.com/ddeedev/monas"
+favicon = "https://www.google.com/s2/favicons?domain=github.com&sz=64"
+created_at = 1798101293035
+open = false
+parent = "367368fe-7af2-4944-bfc7-08cb468f32e3"
